@@ -4,6 +4,9 @@
 
 
 -- Query 1
+-- Show all bookings with the attendee's name and event title.
+-- Use INNER JOIN to get related information from all three tables.
+-- Sort the results by booking ID in ascending order.
 SELECT
    b.id AS booking_id,
    u.name AS attendee_name,
@@ -22,6 +25,10 @@ ORDER BY
 
 
 -- Query 2
+-- Show events that have no bookings.
+-- Use NOT EXISTS to check if an event has any booking.
+-- Both confirmed and cancelled bookings are considered.
+-- Sort the results by event ID in ascending order.
 SELECT
    e.id AS event_id,
    e.title,
@@ -40,6 +47,9 @@ ORDER BY
 
 
 -- Query 3
+-- Show tech events that have available seats.
+-- Only include events that start on or after 1 February 2027 at 09:00 BST.
+-- Sort by event date, then by event ID.
 SELECT
    e.id as event_id,
    e.title,
@@ -58,6 +68,13 @@ ORDER BY
 
 
 -- Query 4
+-- Show events that have more than two confirmed bookings.
+-- Count the confirmed bookings and calculate total tickets sold and revenue.
+-- Use WHERE to exclude cancelled bookings before grouping the results.
+-- Use GROUP BY to calculate the totals for each event.
+-- Use HAVING to show only events with more than two confirmed bookings.
+-- Sort by revenue from highest to lowest.
+-- Use event ID to sort events with the same revenue.
 SELECT
    e.id AS event_id,
    e.title,
